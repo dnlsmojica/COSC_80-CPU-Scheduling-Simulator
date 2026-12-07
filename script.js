@@ -1,8 +1,3 @@
-
-// ==========================================
-// SAMPLE PROCESS DATA
-// ==========================================
-
 const sample = [
     { id: 1, at: 0, bt: 0, priority: 0 },
     { id: 2, at: 0, bt: 0, priority: 0 },
@@ -15,11 +10,6 @@ const sample = [
 let processes = sample.map(p => ({ ...p }));
 
 const $ = id => document.getElementById(id);
-
-
-// ==========================================
-// RENDER PROCESS INPUTS
-// ==========================================
 
 function renderInputs() {
     const body = $("processTable").querySelector("tbody");
@@ -58,11 +48,6 @@ function renderInputs() {
     });
 }
 
-
-// ==========================================
-// VALIDATE PROCESS INPUTS
-// ==========================================
-
 function readInputs() {
     for (const input of $("processTable").querySelectorAll("input")) {
         const p = processes[Number(input.dataset.i)];
@@ -86,19 +71,9 @@ function readInputs() {
     }
 }
 
-
-// ==========================================
-// PROCESS ARRIVAL COMPARATOR
-// ==========================================
-
 function cmpArrival(a, b) {
     return a.at - b.at || a.id - b.id;
 }
-
-
-// ==========================================
-// CPU SCHEDULING SIMULATION
-// ==========================================
 
 function simulate(alg, ps, q) {
     const sorted = ps
@@ -127,11 +102,6 @@ function simulate(alg, ps, q) {
             ready.push(sorted[next++]);
         }
     }
-
-    // ======================================
-    // FCFS, SJF AND PRIORITY
-    // Non-preemptive algorithms
-    // ======================================
 
     if (alg !== "rr") {
 
@@ -196,11 +166,6 @@ function simulate(alg, ps, q) {
         }
     }
 
-    // ======================================
-    // ROUND ROBIN
-    // Preemptive algorithm
-    // ======================================
-
     else {
 
         while (done < sorted.length) {
@@ -250,10 +215,6 @@ function simulate(alg, ps, q) {
         }
     }
 
-    // ======================================
-    // CALCULATE PROCESS RESULTS
-    // ======================================
-
     const rows = ps.map(p => {
         const r = result[p.id];
 
@@ -271,11 +232,6 @@ function simulate(alg, ps, q) {
         rows
     };
 }
-
-
-// ==========================================
-// RUN SIMULATION
-// ==========================================
 
 function run() {
     try {
@@ -309,11 +265,6 @@ function run() {
         $("message").textContent = e.message;
     }
 }
-
-
-// ==========================================
-// RENDER GANTT CHART
-// ==========================================
 
 function renderGantt(segs) {
     const el = $("gantt");
@@ -351,12 +302,6 @@ function renderGantt(segs) {
         el.appendChild(row);
     }
 }
-
-
-// ==========================================
-// RENDER PROCESS RESULTS
-// ==========================================
-
 
 function renderResults(rows) {
     const body = $("results").querySelector("tbody");
@@ -420,10 +365,6 @@ function renderResults(rows) {
     `;
 }
 
-// ==========================================
-// PROCESS TABLE EVENT LISTENERS
-// ==========================================
-
 $("processTable").addEventListener("input", e => {
     if (e.target.dataset.k) {
         processes[Number(e.target.dataset.i)][e.target.dataset.k] =
@@ -442,11 +383,6 @@ $("processTable").addEventListener("click", e => {
     }
 });
 
-
-// ==========================================
-// ADD NEW PROCESS
-// ==========================================
-
 $("addBtn").addEventListener("click", () => {
     processes.push({
         id: Math.max(0, ...processes.map(p => p.id)) + 1,
@@ -457,11 +393,6 @@ $("addBtn").addEventListener("click", () => {
 
     renderInputs();
 });
-
-
-// ==========================================
-// RESET SAMPLE PROCESSES
-// ==========================================
 
 $("resetBtn").addEventListener("click", () => {
     processes = sample.map(p => ({ ...p }));
@@ -482,15 +413,7 @@ $("resetBtn").addEventListener("click", () => {
 
 $("results").querySelector("tfoot").innerHTML = "";
 
-// ==========================================
-// SIMULATION BUTTON
-// ==========================================
-
 $("runBtn").addEventListener("click", run);
-
-// ==========================================
-// ALGORITHM SELECTION
-// ==========================================
 
 function updateAlgorithmOptions() {
     const algorithm = $("algorithm").value;
