@@ -1,0 +1,504 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #172033;
+    font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+header {
+    background: #142b4a;
+    color: white;
+    padding: 34px max(5vw, 20px);
+}
+
+header h1 {
+    margin: 4px 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+header p {
+    margin: 0;
+    color: #d7e4f5;
+}
+
+.eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+main {
+    max-width: 1100px;
+    margin: 26px auto;
+    padding: 0 18px;
+    display: grid;
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 5px 18px #152b4810;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin: 0 0 16px;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e4e9f1;
+    text-align: left;
+}
+
+th {
+    background: #edf2f8;
+    font-size: 0.88rem;
+}
+
+td input {
+    width: 100%;
+    min-width: 75px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.controls {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+select,
+input {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+}
+
+button {
+    font: inherit;
+    font-weight: 650;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.primary {
+    background: #1764c0;
+    color: white;
+}
+
+.secondary {
+    background: #e8eef6;
+    color: #193451;
+}
+
+.remove {
+    background: #fff0f0;
+    color: #a12626;
+    padding: 7px 10px;
+}
+
+.gantt {
+    display: flex;
+    overflow-x: auto;
+    min-height: 90px;
+    align-items: stretch;
+    padding: 8px 0;
+}
+
+.gantt.empty {
+    color: #64748b;
+    align-items: center;
+}
+
+.segment {
+    min-width: 78px;
+    flex: 1;
+    border: 1px solid #fff;
+    background: #dbeafe;
+    color: #12365d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 5px;
+    font-weight: 700;
+}
+
+.segment.idle {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+.segment small {
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.metric {
+    background: #f0f5fb;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.metric span {
+    display: block;
+    color: #52647a;
+    font-size: 0.82rem;
+}
+
+.metric strong {
+    font-size: 1.2rem;
+}
+
+.note {
+    color: #52647a;
+    font-size: 0.92rem;
+}
+
+#message {
+    color: #a12626;
+    margin-bottom: 0;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 22px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .panel {
+        padding: 16px;
+    }
+
+    .controls > * {
+        width: 100%;
+    }
+
+    .controls button {
+        width: auto;
+    }
+}
+/* Hide elements with the hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
+.gantt {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    overflow-x: hidden;
+    padding: 8px 0;
+}
+
+.gantt-row {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    gap: 2px;
+}
+
+.segment {
+    min-width: 0;
+    flex: 1 1 0;
+    border: 1px solid #fff;
+    background: #dbeafe;
+    color: #12365d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 12px 3px;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.segment.idle {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+.segment small {
+    font-weight: 500;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.segment {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    text-align: center;
+    padding: 12px 3px;
+    overflow-wrap: anywhere;
+}
+
+/* Center-align summary metrics */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.metric {
+    background: #f0f5fb;
+    border-radius: 9px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.metric span {
+    display: block;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #52647a;
+}
+
+.metric strong {
+    display: block;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+
+/* Center calculation details */
+.metric small {
+    display: block;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+/* Center process result values */
+#results th,
+#results td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+/* ==========================================
+   CPU SCHEDULING SIMULATOR
+   SARI POS BURGUNDY THEME
+========================================== */
+
+body {
+    background: #FBF5EA;
+    color: #1D3557;
+}
+
+/* HEADER */
+header {
+    background: #5B1935;
+    color: #FFFFFF;
+}
+
+header h1, header h2 {
+    color: white !important;
+}
+
+header p {
+    color: #F4DCE3;
+}
+
+/* MAIN PANELS */
+.panel {
+    background: #FFFFFF;
+    border: 1px solid #E8DED3;
+    box-shadow: 0 5px 18px rgba(91, 25, 53, 0.07);
+}
+
+/* HEADINGS */
+h1, h2, h3 {
+    color: #1D3557;
+}
+
+/* TABLE HEADERS */
+th {
+    background: #F4DCE3;
+    color: #5B1935;
+}
+
+/* TABLE */
+td, th {
+    border-bottom: 1px solid #E8DED3;
+}
+
+/* INPUT FIELDS */
+input, select {
+    background: #FFFCF8;
+    border: 1px solid #E8DED3;
+    color: #1D3557;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #E58DA3;
+    box-shadow: 0 0 0 3px rgba(229, 141, 163, 0.15);
+}
+
+/* PRIMARY BUTTON */
+.primary {
+    background: #5B1935;
+    color: #FFFFFF;
+}
+
+.primary:hover {
+    background: #431126;
+}
+
+/* SECONDARY BUTTON */
+.secondary {
+    background: #F4DCE3;
+    color: #5B1935;
+}
+
+.secondary:hover {
+    background: #EBC5D1;
+}
+
+/* REMOVE BUTTON */
+.remove {
+    background: #FCEAEC;
+    color: #B33D52;
+}
+
+/* GANTT CHART */
+.gantt {
+    background: transparent;
+}
+
+.segment {
+    background: #F4DCE3;
+    color: #5B1935;
+    border: 1px solid #FFFFFF;
+}
+
+.segment:nth-child(even) {
+    background: #E58DA3;
+    color: #FFFFFF;
+}
+
+.segment.idle {
+    background: #E8DED3;
+    color: #5B1935;
+}
+
+/* SUMMARY METRICS */
+.metric {
+    background: #F8EDF0;
+    border: 1px solid #F0DCE3;
+}
+
+.metric span {
+    color: #827783;
+}
+
+.metric strong {
+    color: #5B1935;
+}
+
+/* NOTES */
+.note {
+    color: #827783;
+}
+
+/* STATUS MESSAGE */
+#message {
+    color: #C64D58;
+}
+
+/* FOOTER */
+footer {
+    color: #827783;
+}
+
+/* RESPONSIVE AND HOVER EFFECTS */
+button {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Make all Gantt segments use the P1 style */
+.segment,
+.segment:nth-child(even) {
+    background: #E58DA3 !important;
+    color: #FFFFFF !important;
+}
+
+/* Keep IDLE segments distinct */
+.segment.idle {
+    background: #E8DED3 !important;
+    color: #5B1935 !important;
+}

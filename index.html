@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSC 80: CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">COSC80 Operating Systems</p><h1>CPU Scheduling Simulator</h1><p>This CPU scheduling Simulator is a tool for visualizing and comparing CPU scheduling algorithms.</p></div></header>
+
+<main>
+<section class="panel">
+    <div class="section-head"><h2>Process Input Table</h2><div class="actions"><button id="addBtn" class="secondary">＋ Add Process</button><button id="resetBtn" class="secondary">Clear/Reset</button></div></div>
+    <div class="table-wrap"><table id="processTable"><thead><tr><th>Process ID</th><th>Arrival Time (MS)</th><th>Burst Time (MS)</th><th>Priority</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+    <div class="controls">
+        <label>Algorithm Selection:<select id="algorithm"><option value="fcfs">First Come First Serve</option><option value="sjf">Shortest Job First (Non-Preemptive)</option><option value="priority">Priority Scheduling (Non-Preemptive)</option><option value="rr">Round Robin (Preemptive)</option></select></label>
+        <label id="quantumWrap" hidden>Time Quantum:<input id="quantum" type="number" min="1" step="1" value="4"></label>
+        <button id="runBtn" class="primary">Process Simulation</button>
+    </div>
+    <p id="message" role="status"></p>
+</section>
+
+<section class="panel">
+    <h2>Gantt Chart</h2>
+    <div id="gantt" class="gantt empty">Process a simulation to display the gantt chart.</div>
+</section>
+
+<section class="panel">
+    <h2>Process Result Table</h2>
+
+    <div class="table-wrap">
+        <table id="results">
+            <thead>
+                <tr>
+                    <th>Process ID</th>
+                    <th>Arrival Time (MS)</th>
+                    <th>Burst Time (MS)</th>
+                    <th>Priority</th>
+                    <th>Completion Time (CT)</th>
+                    <th>Turn Around Time (TAT)</th>
+                    <th>Waiting Time (WT)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot id="resultTotals"></tfoot>
+        </table>
+    </div>
+
+    <div id="summary" class="summary"></div>
+</section>
+
+<section class="panel">
+    <h2>Metrics and Formulas</h2>
+    <ul class="metrics-list">
+        <li><strong>Completion Time (CT)</strong> = the moment the process finishes</li>
+        <li><strong>Turnaround Time (TAT)</strong> = CT - AT</li>
+        <li><strong>Waiting Time (WT)</strong> = TAT - BT</li>
+        <li><strong>Total Turnaround Time (TTAT)</strong> = sum of all TAT</li>
+        <li><strong>Total Waiting Time (TWT)</strong> = sum of all WT</li>
+        <li><strong>Average Turnaround Time (ATAT)</strong> = TTAT ÷ number of processes</li>
+        <li><strong>Average Waiting Time (AWT)</strong> = TWT ÷ number of processes</li>
+    </ul>
+</main>
+
+<footer>COSC80 Group Members: Amerna, Jorge, Juego, and Mojica</footer>
+<script src="script.js"></script>
+</body>
+</html>
