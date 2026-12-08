@@ -1,10 +1,10 @@
 const sample = [
-    { id: 1, at: 0, bt: 0, priority: 0 },
-    { id: 2, at: 0, bt: 0, priority: 0 },
-    { id: 3, at: 0, bt: 0, priority: 0 },
-    { id: 4, at: 0, bt: 0, priority: 0 },
-    { id: 5, at: 0, bt: 0, priority: 0 },
-    { id: 6, at: 0, bt: 0, priority: 0 }
+    { id: 1, at: 0, bt: 15, priority: 3 },
+    { id: 2, at: 1, bt: 8, priority: 2 },
+    { id: 3, at: 2, bt: 6, priority: 1 },
+    { id: 4, at: 3, bt: 10, priority: 4 },
+    { id: 5, at: 4, bt: 12, priority: 5 },
+    { id: 6, at: 6, bt: 7, priority: 2 }
 ];
 
 let processes = sample.map(p => ({ ...p }));
